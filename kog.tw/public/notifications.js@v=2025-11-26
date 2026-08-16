@@ -1,0 +1,247 @@
+const NotificationSystem = {
+  unreadCount: 0,
+  pollInterval: null,
+
+  init() {
+    if (!this.isLoggedIn()) return;
+
+    this.loadNotifications();
+    this.startPolling();
+    this.attachEventListeners();
+  },
+
+  isLoggedIn() {
+    return document.getElementById("notificationDropdown") !== null;
+  },
+
+  async loadNotifications() {
+    try {
+      const nonce = await this.getNonce();
+      const response = await fetch("api.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "user/notifications",
+          action: "get",
+          limit: 20,
+          nonce: nonce,
+          tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.status === 200) {
+        this.updateBadge(data.unread_count);
+        this.renderNotifications(data.notifications);
+      }
+    } catch (error) {
+      console.error("Error loading notifications:", error);
+    }
+  },
+
+  renderNotifications(notifications) {
+    const listEl = document.getElementById("notificationList");
+
+    if (!notifications || notifications.length === 0) {
+      listEl.innerHTML = `
+                <div class="text-center p-3 text-muted">
+                    <i class="bi bi-bell-slash"></i>
+                    <p class="mb-0 mt-2">No notifications</p>
+                </div>
+            `;
+      return;
+    }
+
+    listEl.innerHTML = notifications
+      .map((notif) => this.renderNotification(notif))
+      .join("");
+
+    // Attach click handlers
+    listEl.querySelectorAll(".notification-item").forEach((item) => {
+      item.addEventListener("click", (e) => {
+        if (!e.target.closest(".notification-actions")) {
+          this.handleNotificationClick(item.dataset.id, item.dataset.link);
+        }
+      });
+    });
+
+    // Attach action button handlers
+    listEl.querySelectorAll(".mark-read-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.markAsRead(btn.dataset.id);
+      });
+    });
+
+    listEl.querySelectorAll(".delete-notif-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.deleteNotification(btn.dataset.id);
+      });
+    });
+  },
+
+  renderNotification(notif) {
+    const metadata = notif.metadata ? JSON.parse(notif.metadata) : {};
+    const timeAgo = this.timeAgo(notif.created_at);
+    const unreadClass = notif.is_read === "0" ? "unread" : "";
+
+    let icon = "bi-bell";
+    if (notif.type === "clan_invite") icon = "bi-people";
+    else if (notif.type === "achievement") icon = "bi-trophy";
+    else if (notif.type === "friend_request") icon = "bi-person-plus";
+
+    let actions = "";
+    if (notif.type === "clan_invite" && metadata.clan_id) {
+      actions = `
+                <div class="notification-actions">
+                    <button class="btn btn-sm btn-success accept-clan-btn" data-clan-id="${metadata.clan_id}">Accept</button>
+                    <button class="btn btn-sm btn-danger decline-clan-btn" data-clan-id="${metadata.clan_id}" data-id="${notif.id}">Decline</button>
+                </div>
+            `;
+    }
+
+    return `
+            <li class="notification-item ${unreadClass}" data-id="${notif.id}" data-link="${notif.link || ""}">
+                <div class="dropdown-item">
+                    <div class="d-flex">
+                        <div class="me-2">
+                            <i class="${icon}"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="notification-title">${this.escapeHtml(notif.title)}</div>
+                            <div class="notification-message">${this.escapeHtml(notif.message)}</div>
+                            <div class="notification-time">${timeAgo}</div>
+                            ${actions}
+                        </div>
+                        <div class="ms-2">
+                            ${
+                              notif.is_read === "0"
+                                ? `<button class="btn btn-sm btn-link mark-read-btn" data-id="${notif.id}"><i class="bi bi-check"></i></button>`
+                                : ""
+                            }
+                            <button class="btn btn-sm btn-link text-danger delete-notif-btn" data-id="${notif.id}"><i class="bi bi-x"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        `;
+  },
+
+  updateBadge(count) {
+    this.unreadCount = count;
+    const badge = document.getElementById("notificationBadge");
+
+    if (count > 0) {
+      badge.textContent = count > 99 ? "99+" : count;
+      badge.style.display = "inline-block";
+    } else {
+      badge.style.display = "none";
+    }
+  },
+
+  async handleNotificationClick(id, link) {
+    await this.markAsRead(id);
+
+    if (link) {
+      window.location.href = link;
+    }
+  },
+
+  async markAsRead(notificationId = null) {
+    try {
+      const nonce = await this.getNonce();
+      const response = await fetch("api.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "user/notifications",
+          action: "mark_read",
+          notification_id: notificationId,
+          nonce: nonce,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.status === 200) {
+        this.loadNotifications();
+      }
+    } catch (error) {
+      console.error("Error marking notification as read:", error);
+    }
+  },
+
+  async deleteNotification(notificationId) {
+    try {
+      const nonce = await this.getNonce();
+      const response = await fetch("api.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "user/notifications",
+          action: "delete",
+          notification_id: notificationId,
+          nonce: nonce,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.status === 200) {
+        this.loadNotifications();
+      }
+    } catch (error) {
+      console.error("Error deleting notification:", error);
+    }
+  },
+
+  attachEventListeners() {
+    document.getElementById("markAllRead")?.addEventListener("click", () => {
+      this.markAsRead(null);
+    });
+  },
+
+  startPolling() {
+    // Poll for new notifications every 30 seconds
+    this.pollInterval = setInterval(() => {
+      this.loadNotifications();
+    }, 30000);
+  },
+
+  stopPolling() {
+    if (this.pollInterval) {
+      clearInterval(this.pollInterval);
+    }
+  },
+
+  async getNonce() {
+    const response = await fetch("api.php?type=csrf-token");
+    const data = await response.json();
+    return data.nonce;
+  },
+
+  timeAgo(timestamp) {
+    const now = new Date();
+    const time = new Date(timestamp);
+    const seconds = Math.floor((now - time) / 1000);
+
+    if (seconds < 60) return "Just now";
+    if (seconds < 3600) return Math.floor(seconds / 60) + "m ago";
+    if (seconds < 86400) return Math.floor(seconds / 3600) + "h ago";
+    if (seconds < 604800) return Math.floor(seconds / 86400) + "d ago";
+    return time.toLocaleDateString();
+  },
+
+  escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  },
+};
+
+// Initialize when DOM is ready
+document.addEventListener("DOMContentLoaded", () => {
+  NotificationSystem.init();
+});

@@ -1,0 +1,180 @@
+(function () {
+  if (typeof window.CustomEvent === "function") return false;
+  function CustomEvent(event, params) {
+    params = params || { bubbles: false, cancelable: false, detail: undefined };
+    var evt = document.createEvent("CustomEvent");
+    evt.initCustomEvent(
+      event,
+      params.bubbles,
+      params.cancelable,
+      params.detail,
+    );
+    return evt;
+  }
+
+  CustomEvent.prototype = window.Event.prototype;
+
+  window.CustomEvent = CustomEvent;
+})();
+
+var extra_script = [];
+
+const target = new EventTarget();
+/**
+ * statics
+ */
+const content = document.getElementById("content");
+const trustedScriptSources = ["public/scripts/", "public/"];
+
+/**
+ * functions
+ */
+new MutationObserver((mutationsList, observer) => {
+  for (var mutation of mutationsList) {
+    if (mutation.type === "childList") {
+      Array.from(mutation.addedNodes)
+        .filter((node) => node.tagName === "SCRIPT")
+        .forEach((script) => {
+          if (!trustedScriptSources.some((src) => script.src.includes(src))) {
+            console.warn("Untrusted script blocked:", script.src);
+          } else {
+            script.addEventListener("load", () => {
+              target.dispatchEvent(
+                new CustomEvent("customEvent", { detail: script.src }),
+              );
+            });
+          }
+        });
+    }
+  }
+}).observe(document, { attributes: false, childList: true, subtree: true });
+
+function fetchCSRFToken() {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "api.php?type=csrf-token", true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          let data = JSON.parse(xhr.responseText);
+          resolve(data["nonce"]);
+        } else {
+          reject(new Error("Failed to fetch CSRF token"));
+        }
+      }
+    };
+    xhr.send();
+  });
+}
+
+var currentXhr = undefined;
+function load(t, p, extra) {
+  extra = extra || {};
+  if (currentXhr) {
+    currentXhr.abort();
+  }
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    currentXhr = xhr;
+    xhr.open("GET", `get.php?${t}=${p}&${extra.toString()}`);
+    xhr.onload = () => {
+      if (xhr.status === 200) {
+        resolve(xhr.responseText);
+      } else {
+        reject(new Error(xhr.responseText));
+      }
+    };
+    xhr.send();
+  });
+}
+
+function doPostRequest(data) {
+  return fetchCSRFToken()
+    .then((csrfToken) => {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "api.php", true);
+        xhr.withCredentials = true;
+        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+              const response = JSON.parse(xhr.responseText);
+              resolve(response);
+            } else {
+              reject(new Error(xhr.responseText));
+            }
+          }
+        };
+        xhr.send(
+          JSON.stringify({
+            nonce: csrfToken,
+            ...data,
+            tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          }),
+        );
+      });
+    })
+    .catch((error) => {
+      console.error("Error:", error);
+    });
+}
+
+function loadContent(hash) {
+  if (extra_script.length >= 1) {
+    extra_script.forEach((s) => {
+      document.head.removeChild(s);
+    });
+    extra_script = [];
+  }
+  let p = "index";
+  let params = undefined;
+  if (hash) {
+    let h = window.location.hash.substring(1);
+    params = new URLSearchParams(h);
+    p = params.get("p");
+  }
+  content.innerHTML = `<div class="container">
+                            <div class="alert alert-info" role="alert">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Loading page, please wait!
+                            </div>
+                        </div>`;
+
+  load("p", p, params)
+    .then((resp) => {
+      content.innerHTML = resp;
+      extraScript(`public/scripts/${p}.js`);
+    })
+    .catch(() => {
+      content.innerHTML = `<div class="container">
+                              <div class="alert alert-warning" role="alert">
+                                  An unexpected error happend!
+                              </div>
+                          </div>`;
+    });
+}
+
+loadContent(window.location.hash);
+window.addEventListener("popstate", function (e) {
+  loadContent(e.target.location.hash);
+});
+
+function extraScript(src) {
+  return new Promise((resolve) => {
+    let elem = document.createElement("script");
+    elem.setAttribute("type", "text/javascript");
+    elem.setAttribute("src", src);
+    document.head.appendChild(elem);
+    extra_script.push(elem);
+    target.addEventListener("customEvent", function (ev) {
+      if (ev.detail === src) {
+        resolve();
+      }
+    });
+  });
+}
+
+document.querySelector("#darkMode").onclick = function (e) {
+  darkmode.toggleDarkMode();
+};

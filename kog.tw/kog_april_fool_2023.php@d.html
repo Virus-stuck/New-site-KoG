@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US" data-bs-color-scheme>
+
+<head>
+    <title>11 years of KoG - Thank you for the journey</title>
+    <link rel="shortcut icon" href="https://qshar.com/favicon.ico" type="image/x-icon">
+    <meta name="description" content="QshaR's website">
+    <meta name="keywords" content="QshaR website">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <!--
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-dark-5@1.1.3/dist/css/bootstrap-blackbox.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="public/css/main.css">
+    <style>
+        body {
+            margin-top: 20px;
+        }
+
+        .preamble {
+            background: rgba(250, 250, 250, .03);
+        }
+
+        .timeline {
+            position: relative;
+            -webkit-border-radius: 4px;
+            -moz-border-radius: 4px;
+            border-radius: 4px;
+            padding-top: 30px;
+            margin: 0 auto 0 auto;
+            overflow: hidden;
+        }
+
+        .timeline:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-right: 2px dashed #ff5a1f;
+            height: 100%;
+            display: block;
+        }
+
+        .timeline-row {
+            padding-left: 50%;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-row .timeline-time {
+            position: absolute;
+            right: 50%;
+            top: 15px;
+            text-align: right;
+            margin-right: 20px;
+            color: #ffa585;
+            font-size: 1.5rem;
+        }
+
+        .timeline-row .timeline-time small {
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        .timeline-row .timeline-content {
+            position: relative;
+            padding: 20px 30px;
+            background: rgba(250, 250, 250, .03);
+            -webkit-border-radius: 4px;
+            -moz-border-radius: 4px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .timeline-row .timeline-content:after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            height: 16px;
+            width: 16px;
+            background: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;
+        }
+
+        .timeline-row .timeline-content:before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: -49px;
+            width: 20px;
+            height: 20px;
+            -webkit-border-radius: 100px;
+            -moz-border-radius: 100px;
+            border-radius: 100px;
+            z-index: 10;
+            background: #ff5a1f;
+            border: 2px solid #ff5a1f;
+        }
+
+        .timeline-row .timeline-content h4 {
+            margin: 0 0 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            line-height: 150%;
+        }
+
+        .timeline-row .timeline-content p {
+            margin-bottom: 30px;
+            line-height: 150%;
+        }
+
+        .timeline-row .timeline-content i {
+            font-size: 1.2rem;
+            line-height: 100%;
+            padding: 15px;
+            -webkit-border-radius: 100px;
+            -moz-border-radius: 100px;
+            border-radius: 100px;
+            background: rgba(250, 250, 250, .03);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .timeline-row .timeline-content .thumbs {
+            margin-bottom: 20px;
+            display: flex;
+        }
+
+        .timeline-row .timeline-content .thumbs img {
+            margin: 5px;
+            max-width: 60px;
+        }
+
+        .timeline-row:nth-child(even) .timeline-content {
+            margin-left: 40px;
+            text-align: left;
+        }
+
+        .timeline-row:nth-child(even) .timeline-content:after {
+            left: -8px;
+            right: initial;
+            border-bottom: 0;
+            border-left: 0;
+            transform: rotate(-135deg);
+        }
+
+        .timeline-row:nth-child(even) .timeline-content:before {
+            left: -52px;
+            right: initial;
+        }
+
+        .timeline-row:nth-child(odd) {
+            padding-left: 0;
+            padding-right: 50%;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-time {
+            right: auto;
+            left: 50%;
+            text-align: left;
+            margin-right: 0;
+            margin-left: 20px;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-content {
+            margin-right: 40px;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-content:after {
+            right: -8px;
+            border-left: 0;
+            border-bottom: 0;
+            transform: rotate(45deg);
+        }
+
+        @media (max-width: 992px) {
+            .timeline {
+                padding: 15px;
+            }
+
+            .timeline:after {
+                border: 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) {
+                padding: 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-time {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin: 0 0 10px 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-content {
+                margin: 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-content:before {
+                display: none;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-content:after {
+                display: none;
+            }
+
+            .timeline .timeline-row:nth-child(even) {
+                padding: 0;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-time {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin: 0 0 10px 0;
+                text-align: left;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-content {
+                margin: 0;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-content:before {
+                display: none;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-content:after {
+                display: none;
+            }
+        }
+
+
+
+        .counter {
+            background-color: rgba(250, 250, 250, .03);
+            padding: 20px 0;
+            border-radius: 5px;
+        }
+
+        .count-title {
+            font-size: 40px;
+            font-weight: normal;
+            margin-top: 10px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .count-text {
+            font-size: 13px;
+            font-weight: normal;
+            margin-top: 10px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .fa-2x {
+            margin: 0 auto;
+            float: none;
+            display: table;
+            color: #FF5E00;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white">
+    <div id="content">
+        <div class="container">
+            <div class="row">
+                <img src="other/logo_white_long.svg" height=225 />
+            </div>
+            <div class="row" style="margin-top: 15px">
+                <div class="container">
+                    <h1 class="text-center" style="margin-bottom: 15px;">You've got april fooled!</h1>
+                    <div class="card bg-dark shadow-lg">
+                        <div class="card-body">
+                            <h5 class="card-title">Now I got your attention!</h5>
+                            <h6 class="card-subtitle mb-2 text-muted"></h6>
+                            <p class="card-text">
+                            <p>
+
+                            <div class="text-center">
+                                <video class="object-fit-scale rounded" src="other/april_fool.mp4" controls autoplay>You got Rick-rolled. April-Fooled.</video>
+                                <p class="text-center muted">Copyright Rick Astley</p>
+                            </div>
+
+                            <p>
+                                <p>I hope you had a smile after this prank and that you will have a great day. Would love to see reactions :)</p>
+
+                                <p>Before I go any further, I would like to use this opportunity to kindly ask for your support. KoG costs significant amounts of money to run,
+                                    and I run it at great financial cost to myself. To the tune of 2600 euros per year. With this in mind, if you can spare even a nominal amount
+                                    please consider contributing towards our fund for the year. Every small bit makes a difference. There are other ways to make a difference too, as seen below. </p>
+
+                                <p class="text-center"><a class="btn btn-primary" href="https://www.paypal.me/kogtw" target="_blank">Donations helps us running this service for free</a></p>
+
+                                <p>On a more serious note, I want to take this opportunity to discuss the aforementioned issues, as we have them in our community.
+                                    On a daily basis, there are countless insults towards myself, the admin and mod team, and the player base as a whole.
+                                    This isn't an environment we condone, and encourage people to think about their demeanor online. In particular, myself, the mods and admins
+                                    all volunteer our time and that tends to be very easily forgotten. I implore you to keep this in mind, that at the base, we are all volunteers with a shared interested.</p>
+                                <p>I would  now like to take a second to highlight a few topics:</p>
+                            </p>
+
+                            <p>
+                                <h4>Death threats</h4>
+                                <p>
+                                Even if just for fun, this is not acceptable. Death threats should be taken seriously, as should jokes about self harm.
+                                Many of us have already lost people close to us to self harm and it's not something to joke about. Please keep the people who are struggling in mind.
+                                </p>
+                            </p>
+
+                            <p>
+                                <h4>Talking bad about the servers and the admin/mod team</h4>
+                                <p>
+                                I know that its frustrating if a server lags or a decision by the team might not be one you agree with. But with hundreds of players everyday and thousands of players each month,
+                                running on a global scale and with people in many different timezones, managing is extremely difficult. You have to remember that we also have lives outside of this shared hobby 
+                                we also want to play with our friends or enjoy some time with other stuff than working for KoG. But having to be on the receiving end of threats, abuse, hate, and constant pings
+                                leads to nothing good beyond lost motivation and slowed updates. Feedback is always welcome, but I encourage you to do so in a respectful manner.
+                                </p>
+                                <p>
+                                With all this said, if you aren't satisfied with the free service KoG provides, we encourage you to start your own teeworlds network. I, Avolicious, would be happy to help you set it up.
+                                </p>
+                            </p>
+
+                            <p>
+                                <h4>Map releases and pushing testers</h4>
+                                <p>
+                                In the last time it happened again and again that the tester team was pushed without a reason to release maps or even to rate them.
+                                Please keep in mind that they are also doing this in their spare time to provide KoG with new maps, so if your map has not been accepted, there will be a good reason
+                                and the testers will give you constructive feedback. But to insult without reason, also via Discord
+                                will be punished more severely in the future. We don't want something like that!
+                                </p>
+                            </p>
+
+                            <p>
+                                The old website will continue to work at 2023-04-02 06:00 CET. I just want to reach as many users as I can to spread the word.
+                            </p>
+
+                            <p>
+                                <h5>Final word</h5>
+                                <p>
+                                    My last words will be: Thank you!
+                                    <ul>
+                                        <li>Thank you, for all the fun I had playing teeworlds</li>
+                                        <li>Thank you, for all the donations made, to keep everything running & alive</li>
+                                        <li>Thank you, for the time you spend on playing on our servers & constructive feedback, sometimes its not that easy to implement everything at one day</li>
+                                        <li>Thank you, for all the experiences I made</li>
+                                    </ul>
+                                </p>
+
+                                <p>
+                                    Some special mentions I want to point out:
+                                    <ul>
+                                        <li>crack & gummi for helping me with the administration</li>
+                                        <li>Quinn for your engagement and helping me with those texts, without you it would be a mess not gonna lie</li>
+                                        <li>The moderation team for doing this on a volunterily basis</li>
+                                        <li>The testers team for testing & releasing new maps</li>
+                                        <li>heinrich5991, deen, Learath and noby, for helping me with my questions and your expertise</li>
+                                        <li>All ddnet contributors ( sorry, too many to fit in here ), for all the contributions you made</li>
+                                        <li>All the people I met on this awesome game</li>
+                                    </ul>
+                                </p>
+
+                                <p>PS: Sorry crack, gummi & the mod team for your inboxes about this hoax.</p>
+                                <p>
+                            </p>
+
+                            <p class="text-center">
+                                Much of Love, Avolicious
+                            </p>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <footer class="pt-4 my-md-5 pt-md-5">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <img class="mb-2" src="other/logo_white_short.svg" alt="" width="24" height="24">
+                    <small class="d-block mb-3 text-muted">&copy; 2012 - 2023, kog.tw.<br /></small>
+                </div>
+        </footer>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2be75baec9e3f45',t:'MTc4Njg2MjU1NQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</html>

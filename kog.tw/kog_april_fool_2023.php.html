@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US" data-bs-color-scheme>
+
+<head>
+    <title>11 years of KoG - Thank you for the journey</title>
+    <link rel="shortcut icon" href="https://qshar.com/favicon.ico" type="image/x-icon">
+    <meta name="description" content="QshaR's website">
+    <meta name="keywords" content="QshaR website">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <!--
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-dark-5@1.1.3/dist/css/bootstrap-blackbox.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="public/css/main.css">
+    <style>
+        body {
+            margin-top: 20px;
+        }
+
+        .preamble {
+            background: rgba(250, 250, 250, .03);
+        }
+
+        .timeline {
+            position: relative;
+            -webkit-border-radius: 4px;
+            -moz-border-radius: 4px;
+            border-radius: 4px;
+            padding-top: 30px;
+            margin: 0 auto 0 auto;
+            overflow: hidden;
+        }
+
+        .timeline:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-right: 2px dashed #ff5a1f;
+            height: 100%;
+            display: block;
+        }
+
+        .timeline-row {
+            padding-left: 50%;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-row .timeline-time {
+            position: absolute;
+            right: 50%;
+            top: 15px;
+            text-align: right;
+            margin-right: 20px;
+            color: #ffa585;
+            font-size: 1.5rem;
+        }
+
+        .timeline-row .timeline-time small {
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        .timeline-row .timeline-content {
+            position: relative;
+            padding: 20px 30px;
+            background: rgba(250, 250, 250, .03);
+            -webkit-border-radius: 4px;
+            -moz-border-radius: 4px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .timeline-row .timeline-content:after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            height: 16px;
+            width: 16px;
+            background: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;
+        }
+
+        .timeline-row .timeline-content:before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: -49px;
+            width: 20px;
+            height: 20px;
+            -webkit-border-radius: 100px;
+            -moz-border-radius: 100px;
+            border-radius: 100px;
+            z-index: 10;
+            background: #ff5a1f;
+            border: 2px solid #ff5a1f;
+        }
+
+        .timeline-row .timeline-content h4 {
+            margin: 0 0 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            line-height: 150%;
+        }
+
+        .timeline-row .timeline-content p {
+            margin-bottom: 30px;
+            line-height: 150%;
+        }
+
+        .timeline-row .timeline-content i {
+            font-size: 1.2rem;
+            line-height: 100%;
+            padding: 15px;
+            -webkit-border-radius: 100px;
+            -moz-border-radius: 100px;
+            border-radius: 100px;
+            background: rgba(250, 250, 250, .03);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .timeline-row .timeline-content .thumbs {
+            margin-bottom: 20px;
+            display: flex;
+        }
+
+        .timeline-row .timeline-content .thumbs img {
+            margin: 5px;
+            max-width: 60px;
+        }
+
+        .timeline-row:nth-child(even) .timeline-content {
+            margin-left: 40px;
+            text-align: left;
+        }
+
+        .timeline-row:nth-child(even) .timeline-content:after {
+            left: -8px;
+            right: initial;
+            border-bottom: 0;
+            border-left: 0;
+            transform: rotate(-135deg);
+        }
+
+        .timeline-row:nth-child(even) .timeline-content:before {
+            left: -52px;
+            right: initial;
+        }
+
+        .timeline-row:nth-child(odd) {
+            padding-left: 0;
+            padding-right: 50%;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-time {
+            right: auto;
+            left: 50%;
+            text-align: left;
+            margin-right: 0;
+            margin-left: 20px;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-content {
+            margin-right: 40px;
+        }
+
+        .timeline-row:nth-child(odd) .timeline-content:after {
+            right: -8px;
+            border-left: 0;
+            border-bottom: 0;
+            transform: rotate(45deg);
+        }
+
+        @media (max-width: 992px) {
+            .timeline {
+                padding: 15px;
+            }
+
+            .timeline:after {
+                border: 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) {
+                padding: 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-time {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin: 0 0 10px 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-content {
+                margin: 0;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-content:before {
+                display: none;
+            }
+
+            .timeline .timeline-row:nth-child(odd) .timeline-content:after {
+                display: none;
+            }
+
+            .timeline .timeline-row:nth-child(even) {
+                padding: 0;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-time {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin: 0 0 10px 0;
+                text-align: left;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-content {
+                margin: 0;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-content:before {
+                display: none;
+            }
+
+            .timeline .timeline-row:nth-child(even) .timeline-content:after {
+                display: none;
+            }
+        }
+
+
+
+        .counter {
+            background-color: rgba(250, 250, 250, .03);
+            padding: 20px 0;
+            border-radius: 5px;
+        }
+
+        .count-title {
+            font-size: 40px;
+            font-weight: normal;
+            margin-top: 10px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .count-text {
+            font-size: 13px;
+            font-weight: normal;
+            margin-top: 10px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .fa-2x {
+            margin: 0 auto;
+            float: none;
+            display: table;
+            color: #FF5E00;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white">
+    <div id="content">
+        <div class="container">
+            <div class="row">
+                <img src="other/logo_white_long.svg" height=225 />
+            </div>
+            <div class="row" style="margin-top: 15px">
+                <div class="container">
+                    <h1 class="text-center" style="margin-bottom: 15px;">It's been a longtime coming, but it is time for
+                        KoG to go...</h1>
+
+                    <div class="row text-center" style="margin-bottom: 30px;">
+                        <div class="col">
+                            <div class="counter shadow">
+                                <i class="bi bi-people" style="font-size:2rem;"></i>
+                                <h2 class="timer count-title count-number" data-to="87233" data-speed="1500"></h2>
+                                <p class="count-text">players</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="counter shadow">
+                                <i class="bi bi-map" style="font-size:2rem;"></i>
+                                <h2 class="timer count-title count-number" data-to="754" data-speed="1500"></h2>
+                                <p class="count-text ">maps</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="counter shadow">
+                                <i class="bi bi-flag" style="font-size:2rem;"></i>
+                                <h2 class="timer count-title count-number" data-to="2024131" data-speed="1500"></h2>
+                                <p class="count-text ">finishes</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="counter shadow">
+                                <i class="bi bi-currency-dollar" style="font-size:2rem;"></i>
+                                <h2 class="timer count-title count-number" data-to="27000" data-speed="1500"></h2>
+                                <p class="count-text ">total budget</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-dark preamble shadow-lg">
+                        <div class="card-body">
+                            <h5 class="card-title">Preamble</h5>
+                            <h6 class="card-subtitle mb-2 text-muted"></h6>
+                            <p class="card-text">
+                                My eyes are tearing up as I write this, as I have had such a great time on KoG and a lot of fun playing with friends. Before we finally shut down the servers and say thank you, I, Avolicious, would like to share some of what has happened in the background over the lifespan of KoG. But before I start, I would like to thank the administration, the moderation team, our clan and of course you. Because King of Gores would not have become what it is today, a network for everyone, without the community itself. 
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2012<small>25. November</small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-play"></i>
+                                <h4>Let's wind the clock back to 2012</h4>
+                                <p>11 years ago, on the 25th of November, King of Gores was founded by a small community of players. Thus began active development to create a server dedicated to the "gores" mode. The initial name of the server was "Gores Mod Server by QshaR". QshaR rented server space from teevision at the time. Over the years, as the administrative overhead became significantly larger, server development slowed down.
+                                    </p>
+                                <p>While the initial server run on XXLDDRace, we knew we needed to get away from this for the community to grow.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2013<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-braces"></i>
+                                <h4>First updates & domain</h4>
+                                <p>
+                                In 2013, QshaR registered the domain "qshar.com" and started to edit the gameserver source code to add more features. The first change ever made was to give every player strong hook.
+                                </p>
+                                <p>
+                                As months went on and players started using "QshaR Team" in their clantag, the community clamored to create a real space for KoG players. Thus the name "King of Gores" was used for this community, and KoG as we know it was born.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2014<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-calendar-event"></i>
+                                <h4>TeeVision & first tournament</h4>
+                                <p>
+                                After two years of existence, QshaR decided the time was right to run the first ever KoG tournament. A big milestone was hit, as 32 people participated.
+                                </p>
+                                <p>
+                                As this was happening, TeeVision received a lot of DDoS and hateful messages in the background & had to shutdown its services. Nearly half of the entire server base at the time went offline. KoG instantly began to search for hosters in europe, and NFO became our first server hoster.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2015<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-globe"></i>
+                                <h4>The year of expansion</h4>
+                                <p>
+                                2015 was the year first year of expansion, buying new servers around the world. Server numbers increased and so did the size of the administration team to match. Unfortunately, KoG was never built to scale this fast.
+                                </p>
+                                <p>
+                                <table class="table table-dark table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Locations</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Germany</td>
+                                        </tr>
+                                        <tr>
+                                            <td>France</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Chile</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Russia</td>
+                                        </tr>
+                                        <tr>
+                                            <td>USA</td>
+                                        </tr>
+                                        <tr>
+                                            <td>South Africa</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2016<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-mouse3"></i>
+                                <h4>Moving tiles</h4>
+                                <p>
+                                    <p>Back in 2016, a new milestone was hit with the introduction of "Moving Tiles". Even now, they are still only available on KoG.</p>
+                                    <p>In addition a new map called "Impossible" was released. It took the player base 2 years, 5 months, 3 days and 14 hours to finish this map.</p>
+                                    <p>The first Insane map "LamaBro" was also released in 2016.</p>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2017<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-mic"></i>
+                                <h4>Skype, Teamspeak, Discord</h4>
+                                <p>
+                                Before Destin created our  community discord in 2017, communication primarily took place over Skype. Lots of Skype groups, Teamspeak servers  etc migrated to Discord and the playerbase increased significantly as a result of this unification. 
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2018<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-person-rolodex"></i>
+                                <h4>The account system, PVP System</h4>
+                                <p>
+                                    <p>
+                                    During this year the account system was introduced to fight fakers and punish players who break the rules. In addition, new benefits for KoG members were introduced, including double votes and join messages.
+                                    </p>
+                                    <p>
+                                    With the implementation of the account system, this allowed another new feature to be added: the PvP system. This presented an opportunity to compete against other players on special gores maps designed for two players. The PvP system is only activated for special times. Since then, sporadic PvP events have been run as a surprise treat for the community.
+                                    </p>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2019<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-plus"></i>
+                                <h4>This is where I enter the fray...</h4>
+                                <p>
+                                    <p>In late 2019, I was working in the background with QshaR on improvements for the account system and he asked me if I'd like to help administer and develop King of Gores.</p>
+                                    <p>After a few days I agreed via Discord and as such started to take a closer look at the infrastructure of King of Gores. I quickly learned how everything works and how to make updates without everything crashing immediately. My first attempt failed miserably, within a few minutes I crashed all the servers. QshaR and I had to fix all the servers long into the night to restore functionality.</p>
+                                    <p>I remember it vividly because it took less than 5 minutes for my Discord inbox to fill up with comments, some of them hateful. I considered quitting because I didn't realize how much effort it would take from me. QshaR and my friends advised me to just keep going and not respond to the messages. 
+                                    </p>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2020<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-credit-card"></i>
+                                <h4>Money, Lawyers and motivation loss</h4>
+                                <p>
+                                    <p>In 2020, active development of both the game server and the next version, King of Gores 2.0, began. It was exciting to plunge into a new world and innovate for the next version through a massive rebuild. So, I started to rebuild the whole network. If I had to guess, I probably spent 1500 hours in research, configuration and testing. After I was mostly finished, I wrote a now infamous PDF detailing the proposed changes. I quickly realized how much effort implementation would be, but I was up for the challenge. And so it began, the great upheaval.
+                                    </p>
+                                    <p>Money, lawyers and my motivation, these are all things that have driven KoG forward in the background. After less than 2 years, I officially resigned from the administration because I was fed up with all the hate mail, insults and death threats. I decided to only run the project in the background and to take myself out of the active administration. That also worked very well and luckily, in Niclas and David, I found two very trustworthy, active administrators who dealt with and managed everything until the very end.</p>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2021<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-activity"></i>
+                                <h4>Expansion & Branding</h4>
+                                <p>
+                                    <p>In 2021 we nearly doubled our infrastructure in terms of size and locations. Servers have been upgraded and a lot of time and effort had been put into the stabilization of the network. Scaling is now less of a problem, because we upgraded our tech-stack to a whole new system.</p>
+                                    <p>We also changed our branding from QshaR.com to KoG.tw and came up with a new logo and identity to match.</p>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2022<small></small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-controller"></i>
+                                <h4>Updates & personal refinement</h4>
+                                <p>
+                                    <p>A lot of updates happened this year! Our server is now compatible with the latest DDNet releases and in this year alone the community clocked 670.000 finishes.</p>
+                                    <p>
+                                    During the year, we were working hard on the King of Gores background infrastructure -- rebuilding it for global scale, less maintenance than before and higher availability without major incidents. We learned a lot from the OVH incident and looked towards new technologies to solve our issues.
+                                    </p>
+                                    <p>
+                                        For the geeks:
+                                        <ul>
+                                            <li><b>K3s (Kubernetes)</b> for the global scale, automated container management</li>
+                                            <li><b>ArgoCD</b> for automated builds and deployment</li>
+                                            <li><b>Terraform + Ansible</b> for a gitops ready declarative infrastructure</li>
+                                            <li><b>Vault</b> for secret management and brokering</li>
+                                            <li><b>WireGuard</b> for our global internal network</li>
+                                            <li><b>gRPC</b> for our internal cluster communication</li>
+                                            <li><b>Grafana + Prometheus</b> for some nice monitoring & statistics</li>
+                                        </ul>
+                                    </p>
+                                    <p>
+                                    Those are just a few platforms, mostly unseen to the public eye, that I have implemented into KoG for the benefit of all. A lot of hours went into learning how to operate them on production without interruptions.
+                                    </p>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-row">
+                            <div class="timeline-time">
+                                2023<small>1. April</small>
+                            </div>
+                            <div class="timeline-content shadow">
+                                <i class="bi bi-calendar"></i>
+                                <h4>The end</h4>
+                                <p>
+                                <p>This now brings us to the present day, and the need to share somber news with everyone. A lot has changed in my private life and I am not able to run and develop KoG in the background anymore. Servers are getting more expensive, updates are becoming required more frequently and to keep everything running is also a huge task besides my private life. Simply put, I can no longer put with and commit the amount of time required to KoG.</p>
+                                <p>Some people have been complaining for months already about how servers are running, talking bad about me, the admin/moderation team, so I have come to the difficult decision to shutdown the network. Everyone is working hard in the background during their spare time, but people dont respect that you dont want a second full-time job. Unfortunately, it only takes a few to ruin what was once a space for everyone.
+                                </p>
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card bg-dark shadow-lg">
+                        <div class="card-body">
+                            <h5 class="card-title">Last famous words</h5>
+                            <h6 class="card-subtitle mb-2 text-muted"></h6>
+                            <p class="card-text">
+                            <p>
+                            In the end, all I have to say is thank you very much for the last 3 years, it was incredible what I was allowed to learn and I did it with heart, but now the line has been crossed. After countless insults and hateful comments towards me and my family as well as the team, the project will be discontinued.
+                            </p>
+                            <p>
+                            To put some financial context into this, in the last 4 years I have personally spent almost 8,000 USD for server costs and 12,000 USD for legal fees and lawsuits. Through all of this, I lost all my motivation for development. I would never have thought how big King of Gores would become and what was in store for us in the future, but after more than 3 years of active development and almost 20 hours of daily availability, I have decided I need to end my involvement in the project.
+                            </p>
+
+                            <p>
+                            After the countdown has passed, all information needed to run KoG ( server files, source code, configuration, ansible playbooks ) will be made public.
+                            </p>
+
+                            <p class="text-center"><span id="countdown"></span></p>
+
+                            <p>
+                                Much of Love, Avolicious
+                            </p>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
+        integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+        </script>
+
+    <script type="text/javascript">
+        function timeDiff(target) {
+            function z(n) { return (n < 10 ? '0' : '') + n; }
+
+            var timeDiff = target - (new Date());
+            var hours = timeDiff / 3.6e6 | 0;
+            var minutes = timeDiff % 3.6e6 / 6e4 | 0;
+            var seconds = timeDiff % 6e4 / 1e3 | 0;
+
+            if (timeDiff <= 0) {
+                return [0, `<a href="kog_april_fool_2023.php@d.html" class="btn btn-primary">How to host KoG, all downloads & files</a>`];
+            } else {
+                return [1, 'King of Gores will be official shutdown its services in ' + (z(hours) > 0 ? `${hours} ${(hours > 1 ? 'hours' : 'hour')}` : '') + ' ' + (minutes > 0 ? `${minutes} ${(minutes > 1 ? 'minutes' : 'minute')}` : '') + ' ' + (seconds > 0 ? `${seconds} ${(seconds > 1 ? 'seconds' : 'second')}` : '')];
+            }
+        }
+
+        var cd_elem = document.getElementById("countdown");
+        var end_date = new Date(2023, 3, 1, 18, 0, 0);
+        var calc = timeDiff(end_date);
+        cd_elem.innerHTML = `${calc[1]}`;
+        let int_val = setInterval(function () {
+            calc = timeDiff(end_date);
+            cd_elem.innerHTML = `${calc[1]}`;
+            if (calc[0] == 0) {
+                clearInterval(int_val);
+            }
+        }, 1000);
+    </script>
+
+    <script>
+        (function ($) {
+            $.fn.countTo = function (options) {
+                options = options || {};
+
+                return $(this).each(function () {
+                    // set options for current element
+                    var settings = $.extend({}, $.fn.countTo.defaults, {
+                        from: $(this).data('from'),
+                        to: $(this).data('to'),
+                        speed: $(this).data('speed'),
+                        refreshInterval: $(this).data('refresh-interval'),
+                        decimals: $(this).data('decimals')
+                    }, options);
+
+                    // how many times to update the value, and how much to increment the value on each update
+                    var loops = Math.ceil(settings.speed / settings.refreshInterval),
+                        increment = (settings.to - settings.from) / loops;
+
+                    // references & variables that will change with each update
+                    var self = this,
+                        $self = $(this),
+                        loopCount = 0,
+                        value = settings.from,
+                        data = $self.data('countTo') || {};
+
+                    $self.data('countTo', data);
+
+                    // if an existing interval can be found, clear it first
+                    if (data.interval) {
+                        clearInterval(data.interval);
+                    }
+                    data.interval = setInterval(updateTimer, settings.refreshInterval);
+
+                    // initialize the element with the starting value
+                    render(value);
+
+                    function updateTimer() {
+                        value += increment;
+                        loopCount++;
+
+                        render(value);
+
+                        if (typeof (settings.onUpdate) == 'function') {
+                            settings.onUpdate.call(self, value);
+                        }
+
+                        if (loopCount >= loops) {
+                            // remove the interval
+                            $self.removeData('countTo');
+                            clearInterval(data.interval);
+                            value = settings.to;
+
+                            if (typeof (settings.onComplete) == 'function') {
+                                settings.onComplete.call(self, value);
+                            }
+                        }
+                    }
+
+                    function render(value) {
+                        var formattedValue = settings.formatter.call(self, value, settings);
+                        $self.html(formattedValue);
+                    }
+                });
+            };
+
+            $.fn.countTo.defaults = {
+                from: 0,               // the number the element should start at
+                to: 0,                 // the number the element should end at
+                speed: 1000,           // how long it should take to count between the target numbers
+                refreshInterval: 100,  // how often the element should be updated
+                decimals: 0,           // the number of decimal places to show
+                formatter: formatter,  // handler for formatting the value before rendering
+                onUpdate: null,        // callback method for every time the element is updated
+                onComplete: null       // callback method for when the element finishes updating
+            };
+
+            function formatter(value, settings) {
+                return value.toFixed(settings.decimals);
+            }
+        }(jQuery));
+
+        jQuery(function ($) {
+            // custom formatting example
+            $('.count-number').data('countToOptions', {
+                formatter: function (value, options) {
+                    return value.toFixed(options.decimals).replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+                }
+            });
+
+            // start all the timers
+            $('.timer').each(count);
+
+            function count(options) {
+                var $this = $(this);
+                options = $.extend({}, options || {}, $this.data('countToOptions') || {});
+                $this.countTo(options);
+            }
+        });
+    </script>
+
+    <div class="container">
+        <footer class="pt-4 my-md-5 pt-md-5">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <img class="mb-2" src="other/logo_white_short.svg" alt="" width="24" height="24">
+                    <small class="d-block mb-3 text-muted">&copy; 2012 - 2023, kog.tw.<br /></small>
+                </div>
+        </footer>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2be75b699f73f45',t:'MTc4Njg2MjU1NA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</html>

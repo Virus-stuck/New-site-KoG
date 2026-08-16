@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US" data-bs-color-scheme>
+
+<head>
+    <meta charset="utf-8">
+    <title>King of Gores | kog.tw</title>
+    <!-- base href="https://kog.tw/" -->
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="King of Gores" />
+    <link rel="manifest" href="site.webmanifest.html" />
+    <meta name="description" content="King of Gores">
+    <meta name="keywords" content="King of Gores, KoG, Teeworlds, 2d game">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-dark-5@1.1.3/dist/css/bootstrap-blackbox.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="other/rainbow-stylus.css">
+    <link rel="stylesheet" href="public/css/main.css@v=2025-12-24.css">
+    <link rel="stylesheet" href="public/css/snowfall.css@v=2025-12-24.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-dark">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html">
+                <img src="other/logo_black_short.svg" alt="" width="30" height="30" class="d-inline-block align-text-top">
+                KoG.tw
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#p=index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#p=ranks">Leaderboard</a>
+                    </li>
+                    <!--
+                    <li class="nav-item">
+                        <a class="nav-link" href="#p=clans">Clans</a>
+                    </li>
+                    -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#p=maps">Maps</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#p=team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#p=funding">Funding</a>
+                    </li>
+                    <!--
+                    <li class="nav-item">
+                        <a class="nav-link" href="#p=proposal">Proposals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#p=media">Media</a>
+                    </li>
+                    -->
+                    <!--
+                    <span class="navbar-text">
+                        <span class="badge bg-danger">Clans are currently in development!</span>
+                    </span>
+                    -->
+                </ul>
+                                                    <a href="login.php.html" class="btn btn-primary">Login</a>
+                            </div>
+        </div>
+    </nav>
+
+    <div style="margin-top: 75px;"></div>
+
+    
+    
+    <div class="position-fixed py-2 px-3 bg-dark text-white rounded-pill" style="bottom:1rem;left:1rem;">
+        <div class="form-check form-switch pull-right">
+            <input class="form-check-input" type="checkbox" id="darkMode">
+            <label id="darkModeLabel" for="darkMode">Light</label>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert alert-danger" role="alert">
+            <h4 class="alert-heading">We are migrating!</h4>
+            <p>Since we are currently migrating the system, the login function is only available to a limited extent. Furthermore, there may be website downtime and service interruptions.
+               <hr />
+               <b>229726</b> players(s) eligible to migrate.<br /><b>3814</b> player(s) started to migrate.<br /><b>0</b> player(s) queued and in progress.<br /><b>117</b> player(s) requiring a manual review.<br /><br /><b>4891</b> player(s) have been permanently banned.<br /><b>25731</b> player(s) have been successfully migrated.            </p>
+        </div>
+    </div>
+
+    <!--
+    <div class="container">
+        <div class="alert alert-warning" role="alert">
+                Our new <a href="https://beta.kog.tw">website</a> is now available as beta preview. Its not fully done, so please report any suggestions as ticket on our discord.
+        </div>
+    </div>
+    -->
+
+    <div id="content"></div>
+    <script type="text/javascript">const PERMS = [];</script>
+    <script src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
+        integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-dark-5@1.1.3/dist/js/darkmode.min.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+
+    <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+    <script src="public/p.js@v=2025-11-26"></script>
+    <script src="public/notifications.js@v=2025-11-26"></script>
+    <!--
+    <script src="public/snowfall.js?v=2025-11-26"></script>
+    <script>
+        var snow = new Snowfall();
+        snow.config({
+            type: "solid",
+            minSize: 3,
+            maxSize: 10
+        });
+        snow.play();
+    </script>
+    -->
+
+    <div class="container">
+        <footer class="pt-4 my-md-5 pt-md-5 border-top">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <img class="mb-2" src="other/logo_white_short.svg" alt="" width="24" height="24">
+                    <small class="d-block mb-3 text-muted">&copy; 2013 - 2026, kog.tw.<br/> IP Intelligence Data greatly served by <a href="https://ipinfo.io/">IPInfo.io</a>
+		</small>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Social Media</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="text-muted" href="https://discord.gg/DghtpdvySM" target="_blank">Discord</a></li>
+                        <li><a class="text-muted" href="https://www.twitch.tv/kogtw" target="_blank">Twitch</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="text-muted" href="index.html#p=request_discord_unban">Appeal discord ban</a></li>
+                        <li><a class="text-muted" href="kog_april_fool_2023.php.html">April fool 2023</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>About</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="text-muted" href="index.html#p=team">Team</a></li>
+                        <li><a class="text-muted" href="index.html#p=tos">Terms of Service</a></li>
+			<li><a class="text-muted" href="index.html#p=privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a94848812ef04963837a88e6e1f5c9e0"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6C9RXQJDL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Q6C9RXQJDL');
+</script>
+<!-- End Google tag (gtag.js) -->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2be75b13b933f45',t:'MTc4Njg2MjU1Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
